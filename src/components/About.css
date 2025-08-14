@@ -1,0 +1,23 @@
+/* Sections */
+.section-title { font-size: clamp(1.6rem, 3.2vw, 2.25rem); margin-bottom: 1rem; text-shadow: 0 0 14px rgba(52,161,255,0.35); }
+.section-title { animation: flicker 8s linear infinite; }
+
+/* Card styles */
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-lg); }
+.glow { box-shadow: 0 0 32px rgba(176,57,255,0.25), inset 0 0 20px rgba(41,255,198,0.12); animation: cardPop 900ms ease 100ms both; }
+
+@keyframes cardPop { from { transform: translateY(8px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+/* Panel corner accents */
+.card { position: relative; }
+.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background:
+	linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left/24px 2px no-repeat,
+	linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left/2px 24px no-repeat,
+	linear-gradient(var(--neon-purple), var(--neon-purple)) top right/24px 2px no-repeat,
+	linear-gradient(var(--neon-purple), var(--neon-purple)) top right/2px 24px no-repeat,
+	linear-gradient(var(--neon-blue), var(--neon-blue)) bottom left/24px 2px no-repeat,
+	linear-gradient(var(--neon-blue), var(--neon-blue)) bottom left/2px 24px no-repeat,
+	linear-gradient(var(--neon-pink), var(--neon-pink)) bottom right/24px 2px no-repeat,
+	linear-gradient(var(--neon-pink), var(--neon-pink)) bottom right/2px 24px no-repeat;
+	opacity: 0.6;
+}

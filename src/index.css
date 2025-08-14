@@ -1,0 +1,51 @@
+/* Fonts
+   Orbitron for headings, Rajdhani for body */
+:root {
+	--bg: #0a0b10;
+	--panel: #0f1024;
+	--text: #e6e6ff;
+	--muted: #aab;
+	--neon-pink: #ff2bd1;
+	--neon-cyan: #29ffc6;
+	--neon-blue: #34a1ff;
+	--neon-purple: #b039ff;
+	--glow: 0 0 12px rgba(255, 43, 209, 0.5), 0 0 30px rgba(41, 255, 198, 0.25);
+	--radius: 16px;
+	--radius-sm: 12px;
+	--maxw: 1200px;
+	--shadow-lg: 0 20px 60px rgba(0,0,0,0.45);
+	--mobile-glow: 0 0 8px rgba(255, 43, 209, 0.4), 0 0 20px rgba(41, 255, 198, 0.2);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; scroll-behavior: smooth; }
+body {
+	margin: 0;
+	font-family: 'Rajdhani', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+	color: var(--text);
+	background: radial-gradient(1200px 600px at 10% 5%, rgba(176,57,255,0.12), transparent 60%),
+		radial-gradient(1000px 500px at 80% 10%, rgba(41,255,198,0.08), transparent 60%),
+		radial-gradient(900px 700px at 50% 120%, rgba(52,161,255,0.10), transparent 60%),
+		var(--bg);
+	background-attachment: fixed;
+	line-height: 1.6;
+	letter-spacing: 0.2px;
+}
+
+h1, h2, h3, h4 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+h1, h2 { margin: 0 0 0.5rem; }
+
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Global HUD overlays */
+.hud-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.scanlines { background: repeating-linear-gradient( to bottom, rgba(255,255,255,0.02) 0 2px, rgba(0,0,0,0.02) 2px 4px ); animation: scanMove 8s linear infinite; mix-blend-mode: soft-light; }
+@keyframes scanMove { 0% { transform: translateY(0); } 100% { transform: translateY(4px); } }
+.gridlines { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 48px 48px, 48px 48px; background-position: 0 0, 0 0; opacity: 0.25; animation: gridDrift 30s linear infinite; }
+@keyframes gridDrift { 0% { background-position: 0 0, 0 0; } 100% { background-position: 48px 48px, -48px -48px; } }
+
+/* Ensure smooth scrolling on all devices */
+@media (prefers-reduced-motion: reduce) {
+	* { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+	.scanlines, .gridlines, .radar, .hud-icons .hex, .hud-icons .reticle { animation: none; }
+}

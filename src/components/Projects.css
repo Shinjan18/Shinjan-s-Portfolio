@@ -1,0 +1,45 @@
+/* Projects */
+.projects-grid { grid-template-columns: 1fr; }
+.project-card { position: relative; border-radius: var(--radius); overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025)); border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-lg); transition: transform 220ms ease, box-shadow 220ms ease; }
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 40px rgba(52,161,255,0.25); }
+.project-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.12) 35%, transparent 50%); transform: translateX(-120%); opacity: 0; pointer-events: none; }
+.project-card:hover::after { opacity: 1; transform: translateX(120%); transition: transform 700ms ease, opacity 200ms ease; }
+.thumb { height: 180px; background-size: cover; background-position: center; filter: saturate(1.15) contrast(1.05); border-bottom: 1px solid rgba(255,255,255,0.08); position: relative; }
+.thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(800px 200px at 10% 10%, rgba(255,43,209,0.18), transparent 40%), radial-gradient(600px 200px at 90% 20%, rgba(41,255,198,0.18), transparent 40%); mix-blend-mode: screen; opacity: 0.7; }
+.thumb-food { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%23b039ff"/><stop offset="1" stop-color="%2334a1ff"/></linearGradient></defs><rect width="100%" height="100%" fill="%230a0b10"/><g fill="none" stroke="url(%23g)" stroke-width="3" opacity="0.7"><path d="M0,520 C200,460 300,560 500,520 S900,480 1200,520"/><path d="M0,420 C220,360 320,460 520,420 S920,380 1200,420"/></g><g fill="%2329ffc6" opacity="0.6"><circle cx="200" cy="200" r="4"/><circle cx="800" cy="120" r="3"/><circle cx="1000" cy="260" r="5"/></g></svg>'); }
+.thumb-weather { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%2334a1ff"/><stop offset="1" stop-color="%2329ffc6"/></linearGradient></defs><rect width="100%" height="100%" fill="%230a0b10"/><g fill="none" stroke="url(%23g)" stroke-width="3" opacity="0.7"><path d="M0,540 C200,500 400,580 600,540 S1000,500 1200,540"/><path d="M0,460 C180,420 380,500 580,460 S980,420 1200,460"/></g><g fill="%23ff2bd1" opacity="0.6"><circle cx="300" cy="180" r="4"/><circle cx="900" cy="160" r="3"/><circle cx="1100" cy="300" r="5"/></g></svg>'); }
+.project-content h3 { position: relative; padding-left: 22px; }
+.project-content h3::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 3px; background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)); box-shadow: 0 0 10px rgba(176,57,255,0.4); transform: rotate(45deg); }
+.project-content { padding: 1rem 1rem 1.1rem; }
+.project-content h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.project-content .stack { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.5rem; }
+.project-content .desc { margin: 0 0 0.75rem; }
+.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+@media (min-width: 900px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } .thumb { height: 160px; } .project-content h3 { font-size: 1.05rem; } }
+
+/* Button styles */
+.btn { display: inline-block; text-decoration: none; padding: 0.65rem 1rem; border-radius: 10px; transition: 200ms ease; font-family: 'Orbitron', sans-serif; }
+.btn.primary { color: #fff; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(90deg, rgba(52,161,255,0.25), rgba(41,255,198,0.2)); box-shadow: 0 0 16px rgba(52,161,255,0.25); }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(52,161,255,0.35); }
+.btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); }
+.btn.ghost:hover { background: rgba(255,255,255,0.09); box-shadow: 0 8px 22px rgba(176,57,255,0.25); }
+
+/* Panel corner accents for project cards */
+.project-card { position: relative; }
+.project-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background:
+	linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left/24px 2px no-repeat,
+	linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left/2px 24px no-repeat,
+	linear-gradient(var(--neon-purple), var(--neon-purple)) top right/24px 2px no-repeat,
+	linear-gradient(var(--neon-purple), var(--neon-purple)) top right/2px 24px no-repeat,
+	linear-gradient(var(--neon-blue), var(--neon-blue)) bottom left/24px 2px no-repeat,
+	linear-gradient(var(--neon-blue), var(--neon-blue)) bottom left/2px 24px no-repeat,
+	linear-gradient(var(--neon-pink), var(--neon-pink)) bottom right/24px 2px no-repeat,
+	linear-gradient(var(--neon-pink), var(--neon-pink)) bottom right/2px 24px no-repeat;
+	opacity: 0.6;
+}
+
+/* Mobile Performance Optimizations */
+@media (max-width: 767px) {
+	.projects-grid { grid-template-columns: 1fr; }
+}

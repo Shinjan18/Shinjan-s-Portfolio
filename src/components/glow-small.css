@@ -1,0 +1,7 @@
+/* Glow small styles */
+.glow-small { background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 1rem 1.1rem; box-shadow: 0 12px 40px rgba(0,0,0,0.35), 0 0 18px rgba(176,57,255,0.22), inset 0 0 10px rgba(41,255,198,0.08); }
+
+/* Mobile Performance Optimizations */
+@media (max-width: 767px) {
+	.glow-small { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 12px rgba(176,57,255,0.15), inset 0 0 6px rgba(41,255,198,0.06); }
+}
