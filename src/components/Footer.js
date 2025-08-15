@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="container">
-        <p>© {currentYear} Shinjan Verma • Built with HTML, CSS & JavaScript</p>
+        <p>© {currentYear} Shinjan Verma • Built with React</p>
       </div>
     </footer>
   );
